@@ -61,3 +61,27 @@ The full v1 scaffold is in place and locally verified:
 ## Repo
 
 https://github.com/trdteddarwin-eng/lead-finder
+
+## First Vercel preview deploy
+
+https://lead-finder-c1kcxwxyn-teds-projects-b727ef11.vercel.app
+
+The preview will throw 500s at runtime until env vars are added in the
+Vercel dashboard (expected). The build itself succeeded, the static
+landing page renders, and routes are wired - but every API route depends
+on real keys. Add the 8 server keys + 2 public keys (see README) and
+trigger a production deploy with `vercel --prod --yes`.
+
+## Next user actions (in order)
+
+1. Create a Supabase project and run
+   `supabase/migrations/20260507000001_init.sql` in the SQL editor.
+2. Create an Upstash Redis DB; copy REST URL + token.
+3. Grab API keys for Apify, AnyMailFinder, Anthropic, OpenAI.
+4. Paste all 10 env vars (8 secret + 2 public) into the Vercel project
+   Environment Variables page (Production environment).
+5. Add `ANTHROPIC_API_KEY` as a GitHub Actions secret for the eval workflow.
+6. Run `vercel --prod --yes` to promote to a production URL, then point
+   your custom domain at it (optional).
+7. (Optional) `pnpm evals` locally to verify the 20 prompt cases pass
+   against your ANTHROPIC_API_KEY before opening the first PR.
