@@ -23,57 +23,117 @@ export default async function LeadPage({
     .maybeSingle<LeadCardData>();
   if (!lead) notFound();
 
-  return (
-    <div className="min-h-screen">
-      <header className="border-b border-[var(--color-border)]">
-        <div className="max-w-6xl mx-auto px-6 py-5 flex justify-between">
-          <Link href="/" className="font-semibold">
-            LeadFinder
-          </Link>
-          <Link
-            href="/"
-            className="text-sm text-[var(--color-muted)] hover:text-[var(--color-fg)]"
-          >
-            New search
-          </Link>
-        </div>
-      </header>
+  const status: "verified" | "guess" | "failed" | "unknown" =
+    lead.owner_email_status ?? "unknown";
 
-      <main className="max-w-6xl mx-auto px-6 py-10 grid md:grid-cols-[1fr_2fr] gap-8">
-        <aside className="bg-[var(--color-card)] border border-[var(--color-border)] rounded-xl p-6 self-start">
-          <h1 className="text-xl font-semibold">{lead.business_name}</h1>
-          <p className="mt-1 text-sm text-[var(--color-muted)]">
-            {lead.formatted_address ??
-              [lead.city, lead.state].filter(Boolean).join(", ")}
-          </p>
-          <div className="mt-6 space-y-3 text-sm">
-            <Row label="Owner" value={lead.owner_name ?? "—"} />
-            <Row label="Email" value={lead.owner_email ?? "—"} />
-            <Row label="Phone" value={lead.phone ?? "—"} />
-            <Row label="Website" value={lead.domain ?? "—"} />
-            <Row
-              label="Google"
-              value={
-                lead.google_rating !== null
-                  ? `${lead.google_rating}★ (${lead.google_review_count ?? 0})`
-                  : "—"
-              }
-            />
+  return (
+    <div className="min-h-dvh flex flex-col bg-[var(--color-paper)]">
+      <LeadHeader />
+
+      <main className="flex-1">
+        {/* Editorial title spread */}
+        <section className="border-b border-[var(--color-rule-soft)]">
+          <div className="max-w-[1200px] mx-auto px-6 lg:px-10 py-14 grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-6 items-end">
+            <div className="lg:col-span-8">
+              <p className="eyebrow mb-4">
+                Lead dossier{" "}
+                {lead.primary_category ? `· ${lead.primary_category}` : ""}
+              </p>
+              <h1
+                className="display text-[clamp(2.25rem,4.5vw,4rem)] leading-[1.05]"
+                style={{ fontWeight: 400 }}
+              >
+                {lead.business_name}
+              </h1>
+              <p className="mt-3 text-[15px] text-[var(--color-text-secondary)]">
+                {lead.formatted_address ??
+                  [lead.city, lead.state].filter(Boolean).join(", ")}
+              </p>
+            </div>
+            <dl className="lg:col-span-4 grid grid-cols-2 gap-x-4 gap-y-2 font-mono text-[12px]">
+              <Stat label="Owner" value={lead.owner_name ?? "—"} />
+              <Stat
+                label="Email"
+                value={lead.owner_email ?? "—"}
+                accent={status === "verified" ? "success" : undefined}
+              />
+              <Stat label="Phone" value={lead.phone ?? "—"} />
+              <Stat label="Domain" value={lead.domain ?? "—"} />
+              <Stat
+                label="Google"
+                value={
+                  lead.google_rating !== null
+                    ? `${lead.google_rating}★ (${lead.google_review_count ?? 0})`
+                    : "—"
+                }
+              />
+              <Stat label="Status" value={status} />
+            </dl>
           </div>
-        </aside>
-        <ChatPanel leadId={lead.id} />
+        </section>
+
+        <section>
+          <div className="max-w-[1200px] mx-auto px-6 lg:px-10 py-12">
+            <ChatPanel leadId={lead.id} />
+          </div>
+        </section>
       </main>
     </div>
   );
 }
 
-function Row({ label, value }: { label: string; value: string }) {
+function LeadHeader() {
   return (
-    <div className="flex justify-between gap-3 border-b border-[var(--color-border)] pb-2 last:border-0">
-      <span className="text-[var(--color-muted)]">{label}</span>
-      <span className="font-medium truncate" title={value}>
+    <header className="border-b border-[var(--color-rule-soft)]">
+      <div className="max-w-[1200px] mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+        <Link
+          href="/"
+          aria-label="LeadFinder — home"
+          className="flex items-baseline gap-2"
+        >
+          <span
+            className="display text-[22px] leading-none"
+            style={{ fontWeight: 500 }}
+          >
+            LeadFinder
+          </span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-ember)] translate-y-[-2px]">
+            Beta
+          </span>
+        </Link>
+        <Link
+          href="/"
+          className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--color-text-secondary)] hover:text-[var(--color-ink)] transition-colors"
+        >
+          New search →
+        </Link>
+      </div>
+    </header>
+  );
+}
+
+function Stat({
+  label,
+  value,
+  accent,
+}: {
+  label: string;
+  value: string;
+  accent?: "success" | undefined;
+}) {
+  return (
+    <>
+      <dt className="text-[var(--color-text-tertiary)] uppercase tracking-[0.14em] text-[10.5px]">
+        {label}
+      </dt>
+      <dd
+        className="text-right text-[var(--color-ink)] truncate"
+        title={value}
+        data-numeric
+        style={accent === "success" ? { color: "var(--color-success)" } : undefined}
+      >
         {value}
-      </span>
-    </div>
+      </dd>
+    </>
   );
 }
