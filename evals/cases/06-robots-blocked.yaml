@@ -1,0 +1,8 @@
+vars:
+  question: What are their hours?
+  chunks: |
+    (no chunks indexed yet for this lead)
+
+assert:
+  - type: icontains
+    value: don't have enough

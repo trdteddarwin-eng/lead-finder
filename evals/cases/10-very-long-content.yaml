@@ -1,0 +1,16 @@
+vars:
+  question: What's their core service?
+  chunks: |
+    [1] (services - https://co.example.com/services) Our core competency is
+    industrial HVAC installation for warehouses and manufacturing plants. We
+    specialize in 50-ton+ rooftop units, chiller plants, ductwork retrofits, and
+    energy-efficient retrofits to comply with new EPA regulations. We have
+    completed over 800 installations across Texas, Oklahoma, and Louisiana, and
+    employ a team of 42 NATE-certified technicians supported by an in-house
+    engineering staff of 6 mechanical engineers and 2 controls engineers.
+
+assert:
+  - type: contains
+    value: HVAC
+  - type: regex
+    value: "\\[1\\]"

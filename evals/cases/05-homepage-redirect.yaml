@@ -1,0 +1,11 @@
+vars:
+  question: What city are they in?
+  chunks: |
+    [1] (homepage - https://acmeroof.com/) Serving Austin and the surrounding
+    Hill Country since 2003.
+
+assert:
+  - type: contains
+    value: Austin
+  - type: regex
+    value: "\\[1\\]"

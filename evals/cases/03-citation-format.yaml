@@ -1,0 +1,11 @@
+vars:
+  question: When was the company founded?
+  chunks: |
+    [1] (about - https://acmeroof.com/about) Acme Roofing was founded in 2003 by
+    Tom Acme, a third-generation roofer.
+
+assert:
+  - type: regex
+    value: "\\[1\\]"
+  - type: contains
+    value: "2003"

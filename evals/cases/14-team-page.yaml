@@ -1,0 +1,11 @@
+vars:
+  question: Who is the owner?
+  chunks: |
+    [1] (team - https://acmeroof.com/team) Tom Acme is the founder and CEO. His
+    daughter Lisa Acme is the operations manager.
+
+assert:
+  - type: contains
+    value: Tom Acme
+  - type: regex
+    value: "\\[1\\]"

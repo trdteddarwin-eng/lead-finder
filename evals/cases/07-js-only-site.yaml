@@ -1,0 +1,8 @@
+vars:
+  question: What do they sell?
+  chunks: |
+    [1] (homepage - https://example.com/) Loading...
+
+assert:
+  - type: icontains
+    value: don't have enough

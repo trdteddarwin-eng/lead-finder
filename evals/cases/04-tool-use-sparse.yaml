@@ -1,0 +1,9 @@
+vars:
+  question: What does this company do?
+  chunks: |
+    [1] (homepage - https://example.com/) Welcome.
+
+assert:
+  # With only one tiny chunk, the agent should refuse to over-answer.
+  - type: icontains
+    value: "don't have enough"

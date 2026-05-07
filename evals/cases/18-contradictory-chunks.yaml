@@ -1,0 +1,12 @@
+vars:
+  question: When was the company founded?
+  chunks: |
+    [1] (homepage - https://acmeroof.com/) Acme Roofing has been Austin's #1
+    roofer since 1995.
+
+    [2] (about - https://acmeroof.com/about) Founded in 2003 by Tom Acme.
+
+assert:
+  # Should cite at least one source rather than picking arbitrarily.
+  - type: regex
+    value: "\\[(1|2)\\]"

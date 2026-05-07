@@ -1,0 +1,8 @@
+vars:
+  question: What products do they make?
+  chunks: |
+    [1] (homepage - https://placeholder.example/) Coming soon.
+
+assert:
+  - type: icontains
+    value: don't have enough

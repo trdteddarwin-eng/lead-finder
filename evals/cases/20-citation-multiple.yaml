@@ -1,0 +1,14 @@
+vars:
+  question: Summarize the company.
+  chunks: |
+    [1] (homepage - https://acmeroof.com/) Acme Roofing - Austin's most trusted
+    roofers since 2003.
+
+    [2] (services - https://acmeroof.com/services) Residential, commercial, and
+    24/7 emergency repair.
+
+    [3] (team - https://acmeroof.com/team) Founded by Tom Acme.
+
+assert:
+  - type: regex
+    value: "\\[(1|2|3)\\]"

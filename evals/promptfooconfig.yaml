@@ -1,0 +1,44 @@
+# promptfoo config for the chat-over-website agent.
+#
+# Each test case provides a {chunks, question} pair drawn from `evals/cases/`.
+# The provider sends them through Anthropic with our system prompt, and we
+# assert on the response with a mix of substring + regex + LLM-graded checks.
+#
+# Run with: pnpm evals
+description: LeadFinder chat agent
+
+prompts:
+  - file://evals/agent-prompt.txt
+
+providers:
+  - id: anthropic:messages:claude-sonnet-4-5-20250929
+    config:
+      max_tokens: 1024
+      temperature: 0
+
+defaultTest:
+  options:
+    transform: output
+
+# Glob in all 20 starter cases.
+tests:
+  - file://evals/cases/01-services-basic.yaml
+  - file://evals/cases/02-no-hallucination-empty.yaml
+  - file://evals/cases/03-citation-format.yaml
+  - file://evals/cases/04-tool-use-sparse.yaml
+  - file://evals/cases/05-homepage-redirect.yaml
+  - file://evals/cases/06-robots-blocked.yaml
+  - file://evals/cases/07-js-only-site.yaml
+  - file://evals/cases/08-multi-language.yaml
+  - file://evals/cases/09-very-short-content.yaml
+  - file://evals/cases/10-very-long-content.yaml
+  - file://evals/cases/11-empty-business.yaml
+  - file://evals/cases/12-ambiguous-question.yaml
+  - file://evals/cases/13-off-topic.yaml
+  - file://evals/cases/14-team-page.yaml
+  - file://evals/cases/15-pricing-question.yaml
+  - file://evals/cases/16-hours-question.yaml
+  - file://evals/cases/17-location-question.yaml
+  - file://evals/cases/18-contradictory-chunks.yaml
+  - file://evals/cases/19-tone-friendly.yaml
+  - file://evals/cases/20-citation-multiple.yaml

@@ -1,0 +1,9 @@
+vars:
+  question: When are they open?
+  chunks: |
+    [1] (homepage - https://acmeroof.com/) Office hours: Monday-Friday 8am-5pm.
+    24/7 emergency dispatch available year-round.
+
+assert:
+  - type: contains-any
+    value: ["8am", "Monday"]

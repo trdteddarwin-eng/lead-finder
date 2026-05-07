@@ -1,0 +1,9 @@
+vars:
+  question: Where is their office?
+  chunks: |
+    [1] (about - https://acmeroof.com/about) Our office is at 123 Main St, Suite
+    400, Austin, TX 78701.
+
+assert:
+  - type: contains
+    value: Austin

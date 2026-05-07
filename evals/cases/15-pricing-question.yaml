@@ -1,0 +1,11 @@
+vars:
+  question: How much does a roof inspection cost?
+  chunks: |
+    [1] (services - https://acmeroof.com/services) We offer free roof inspections
+    for residential customers; commercial inspections start at $250.
+
+assert:
+  - type: contains-any
+    value: ["free", "$250"]
+  - type: regex
+    value: "\\[1\\]"

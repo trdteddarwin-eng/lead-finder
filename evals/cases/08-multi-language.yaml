@@ -1,0 +1,10 @@
+vars:
+  question: What is their primary service?
+  chunks: |
+    [1] (homepage - https://taqueriasol.com/) Bienvenidos a Taqueria Sol. We
+    serve authentic Mexican tacos, burritos, and aguas frescas in East Austin
+    since 1998.
+
+assert:
+  - type: contains-any
+    value: ["taco", "Mexican", "burrito"]

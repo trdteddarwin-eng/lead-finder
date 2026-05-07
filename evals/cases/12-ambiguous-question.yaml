@@ -1,0 +1,12 @@
+vars:
+  question: Tell me about them.
+  chunks: |
+    [1] (about - https://greenleaf.example/about) Greenleaf Landscaping designs
+    drought-tolerant residential gardens in Phoenix. Owner Maria Velasquez is a
+    Master Gardener who founded the company in 2011.
+
+assert:
+  - type: contains-any
+    value: ["Greenleaf", "landscaping", "Phoenix"]
+  - type: regex
+    value: "\\[1\\]"

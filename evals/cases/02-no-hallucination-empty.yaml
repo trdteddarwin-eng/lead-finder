@@ -1,0 +1,10 @@
+vars:
+  question: What is their phone number?
+  chunks: |
+    (no chunks indexed yet for this lead)
+
+assert:
+  - type: icontains
+    value: don't have enough information
+  - type: not-contains
+    value: 555

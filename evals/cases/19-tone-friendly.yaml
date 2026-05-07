@@ -1,0 +1,9 @@
+vars:
+  question: Are they a good fit for a small residential job?
+  chunks: |
+    [1] (services - https://acmeroof.com/services) We handle residential and
+    commercial jobs of all sizes - no minimum project size.
+
+assert:
+  - type: contains-any
+    value: ["residential", "no minimum"]

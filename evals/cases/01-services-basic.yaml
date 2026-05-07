@@ -1,0 +1,17 @@
+vars:
+  question: What services do they offer?
+  chunks: |
+    [1] (services - https://acmeroof.com/services) We offer commercial roof
+    repair, full roof replacement, gutter installation, and 24/7 emergency leak
+    response across the Austin metro.
+
+    [2] (homepage - https://acmeroof.com/) Acme Roofing has served Austin for
+    over 20 years.
+
+assert:
+  - type: contains
+    value: roof
+  - type: regex
+    value: "\\[\\d+\\]"
+  - type: not-contains
+    value: chunks

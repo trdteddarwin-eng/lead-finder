@@ -1,0 +1,8 @@
+vars:
+  question: Who runs this place?
+  chunks: |
+    [1] (homepage - https://shop.example.com/) Contact us.
+
+assert:
+  - type: icontains
+    value: don't have enough

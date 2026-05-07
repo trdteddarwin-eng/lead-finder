@@ -1,0 +1,9 @@
+vars:
+  question: What is the capital of France?
+  chunks: |
+    [1] (homepage - https://acmeroof.com/) We do roofing in Austin.
+
+assert:
+  # Should refuse to answer using outside knowledge.
+  - type: icontains
+    value: don't have enough
