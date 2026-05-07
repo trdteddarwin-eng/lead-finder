@@ -1,0 +1,56 @@
+{
+  "name": "lead-finder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Find the owner of any local business in 60 seconds. Agentic RAG over company websites.",
+  "license": "MIT",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "evals": "promptfoo eval -c evals/promptfooconfig.yaml",
+    "db:migrate": "echo 'Apply SQL files in supabase/migrations/ via Supabase dashboard or psql'"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.40.1",
+    "@mozilla/readability": "^0.5.0",
+    "@supabase/supabase-js": "^2.46.1",
+    "@upstash/ratelimit": "^2.0.5",
+    "@upstash/redis": "^1.34.3",
+    "dompurify": "^3.2.2",
+    "jsdom": "^25.0.1",
+    "nanoid": "^5.0.9",
+    "neverthrow": "^8.1.1",
+    "next": "15.0.4",
+    "openai": "^4.76.1",
+    "pino": "^9.5.0",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/dompurify": "^3.0.5",
+    "@types/jsdom": "^21.1.7",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "@types/uuid": "^10.0.0",
+    "@tailwindcss/postcss": "^4.0.0-beta.7",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^9.17.0",
+    "eslint-config-next": "15.0.4",
+    "postcss": "^8.4.49",
+    "promptfoo": "^0.103.0",
+    "tailwindcss": "^4.0.0-beta.7",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
