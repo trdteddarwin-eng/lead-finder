@@ -11,6 +11,9 @@ const EnvSchema = z.object({
   // Supabase
   SUPABASE_URL: z.string().url(),
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(1),
+  // Public Supabase values used by @supabase/ssr (browser + middleware + RSC).
+  NEXT_PUBLIC_SUPABASE_URL: z.string().url(),
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string().min(1),
 
   // Upstash Redis (rate-limit)
   UPSTASH_REDIS_REST_URL: z.string().url(),
@@ -46,6 +49,8 @@ export function getServerEnv(): Env {
   const parsed = EnvSchema.safeParse({
     SUPABASE_URL: process.env["SUPABASE_URL"],
     SUPABASE_SERVICE_ROLE_KEY: process.env["SUPABASE_SERVICE_ROLE_KEY"],
+    NEXT_PUBLIC_SUPABASE_URL: process.env["NEXT_PUBLIC_SUPABASE_URL"],
+    NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env["NEXT_PUBLIC_SUPABASE_ANON_KEY"],
     UPSTASH_REDIS_REST_URL: process.env["UPSTASH_REDIS_REST_URL"],
     UPSTASH_REDIS_REST_TOKEN: process.env["UPSTASH_REDIS_REST_TOKEN"],
     APIFY_API_TOKEN: process.env["APIFY_API_TOKEN"],
@@ -82,4 +87,6 @@ export const publicEnv = {
   STRIPE_PAYMENT_LINK:
     process.env["NEXT_PUBLIC_STRIPE_PAYMENT_LINK"] ?? "https://example.com",
   APP_URL: process.env["NEXT_PUBLIC_APP_URL"] ?? "http://localhost:3000",
+  SUPABASE_URL: process.env["NEXT_PUBLIC_SUPABASE_URL"] ?? "",
+  SUPABASE_ANON_KEY: process.env["NEXT_PUBLIC_SUPABASE_ANON_KEY"] ?? "",
 } as const;
