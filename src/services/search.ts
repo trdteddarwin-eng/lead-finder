@@ -46,6 +46,12 @@ export interface SearchInput {
   industry: string;
   location: string;
   requestId: string;
+  /**
+   * When the request comes from an authenticated session, the caller
+   * passes the auth.users id so we can scope the row in `searches`.
+   * Anonymous demo flow leaves this undefined and the column is null.
+   */
+  userId?: string | null;
 }
 
 export interface SearchOutput {
@@ -341,6 +347,8 @@ async function persistSearch(
     .insert({
       user_email: args.input.email,
       user_ip: args.input.ip,
+      // Tie to authenticated user when present; null for anonymous demo flow.
+      user_id: args.input.userId ?? null,
       industry: args.input.industry,
       location: args.input.location,
       industry_normalized: normalizeIndustry(args.input.industry),

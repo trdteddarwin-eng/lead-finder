@@ -13,6 +13,7 @@ import { runSearch } from "@/services/search";
 import { newRequestId, withRequestId } from "@/lib/logger";
 import { getRequestIp, jsonError, jsonOk } from "@/lib/http";
 import { apiErr } from "@/lib/result";
+import { getCurrentUser } from "@/lib/get-user";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -43,9 +44,20 @@ export async function POST(req: Request): Promise<NextResponse> {
   const { email, industry, location } = parsed.data;
   const ip = getRequestIp(req);
 
-  log.info({ email, industry, location }, "search: incoming");
+  // Optional auth — anonymous demo flow still works.
+  const { user } = await getCurrentUser();
+  const userId = user?.id ?? null;
 
-  const result = await runSearch({ email, ip, industry, location, requestId });
+  log.info({ email, industry, location, userId }, "search: incoming");
+
+  const result = await runSearch({
+    email,
+    ip,
+    industry,
+    location,
+    requestId,
+    userId,
+  });
 
   if (result.isErr()) {
     const e = result.error;

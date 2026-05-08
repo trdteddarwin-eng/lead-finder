@@ -26,6 +26,12 @@ The full v1 scaffold is in place and locally verified:
 - **Supabase migration** at `supabase/migrations/20260507000001_init.sql`
   with `vector` ext, all tables, indexes, RLS policies, and a
   `match_lead_documents` SQL function
+- **Auth + per-user data migration** at
+  `supabase/migrations/20260508000001_auth_and_user_data.sql` —
+  adds `profiles` (with `handle_new_user()` trigger on `auth.users`),
+  `saved_leads`, a nullable `searches.user_id` column, plus RLS
+  policies. **MUST be applied via the Supabase SQL editor** before
+  the auth/dashboard surface will work in production.
 - **UI**: marketing landing with radar-sweep hero + search form;
   results page with 3 lead cards; per-lead detail with streaming chat panel;
   pricing page using the existing Stripe Payment Link
